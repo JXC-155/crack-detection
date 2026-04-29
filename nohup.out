@@ -1,0 +1,21 @@
+Watching for file changes with StatReloader
+ * Serving Flask app 'demo' (lazy loading)
+ * Environment: production
+   WARNING: This is a development server. Do not use it in a production deployment.
+   Use a production WSGI server instead.
+ * Debug mode: on
+/home/jiaxichen/miniconda3/envs/cam/lib/python3.6/site-packages/torchvision/io/image.py:11: UserWarning: Failed to load image Python extension: 
+  warn(f"Failed to load image Python extension: {e}")
+ * Running on all addresses.
+   WARNING: This is a development server. Do not use it in a production deployment.
+ * Running on http://192.168.31.69:5000/ (Press CTRL+C to quit)
+ * Restarting with stat
+/home/jiaxichen/miniconda3/envs/cam/lib/python3.6/site-packages/torchvision/io/image.py:11: UserWarning: Failed to load image Python extension: 
+  warn(f"Failed to load image Python extension: {e}")
+ * Debugger is active!
+ * Debugger PIN: 759-980-782
+127.0.0.1 - - [29/Jun/2025 04:26:28] "GET /get-return HTTP/1.0" 200 -
+/home/jiaxichen/Desktop/Crack_integration/demo.py:494: UserWarning: The 'environ['werkzeug.server.shutdown']' function is deprecated and will be removed in Werkzeug 2.1.
+  func()
+127.0.0.1 - - [29/Jun/2025 04:26:48] "POST /shutdown HTTP/1.0" 200 -
+[29/Jun/2025 04:26:49] "GET /camera/run-demo/ HTTP/1.0" 200 20

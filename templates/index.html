@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>裂纹检测系统</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        .container {
+            display: flex;
+            gap: 20px;
+        }
+        .video-panel {
+            flex: 2;
+        }
+        .control-panel {
+            flex: 1;
+            border: 1px solid #ccc;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .error {
+            color: red;
+        }
+        .success {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <h1>钢结构裂纹检测系统</h1>
+    <div class="container">
+        <!-- 实时视频流 -->
+        <div class="video-panel">
+            <h3>实时画面</h3>
+            <img src="{{ url_for('start_stream') }}" width="800">
+        </div>
+
+        <!-- 操作面板 -->
+        <div class="control-panel">
+            <h3>操作控制</h3>
+            <button onclick="captureImage()">拍摄照片</button>
+            <button onclick="detectCrack()">开始检测</button>
+            
+            <!-- 结果显示区域 -->
+            <div id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        // 拍照操作
+        function captureImage() {
+            document.getElementById("result").innerHTML = "拍摄中...";
+            
+            fetch('/capture_image', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.result) {
+                    showMessage("✅ 照片拍摄成功！", "success");
+                } else {
+                    showMessage("❌ 拍摄失败: " + data.error, "error");
+                }
+            })
+            .catch(error => {
+                showMessage("❌ 请求异常: " + error, "error");
+            });
+        }
+
+        // 裂纹检测操作
+        function detectCrack() {
+            document.getElementById("result").innerHTML = "检测中...";
+            
+            fetch('/detect_crack', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.result) {
+                    const msg = `
+                        🎉 检测完成！<br>
+                        裂纹长度: ${data.length.toFixed(2)}mm<br>
+                        维修方案: ${data.repair_type}
+                    `;
+                    showMessage(msg, "success");
+                } else {
+                    showMessage("❌ 检测失败: " + (data.error || "请先拍摄照片"), "error");
+                }
+            })
+            .catch(error => {
+                showMessage("❌ 请求异常: " + error, "error");
+            });
+        }
+
+        // 显示消息的工具函数
+        function showMessage(message, className = "") {
+            const resultDiv = document.getElementById("result");
+            resultDiv.innerHTML = message;
+            resultDiv.className = className;
+        }
+    </script>
+</body>
+</html>

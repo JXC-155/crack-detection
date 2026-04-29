@@ -1,0 +1,39 @@
+﻿# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environment
+venv/
+.env
+.venv/
+
+# Docker
+docker-compose.override.yml
+*.log
+.DS_Store
+
+# Model files (large files, use Git LFS)
+*.pth
+*.pt
+
+# Media files
+media/
+Test_data/
+
+# Database
+mysql_data/
+*.sql
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+ehthumbs.db

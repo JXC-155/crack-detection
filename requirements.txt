@@ -1,0 +1,58 @@
+# 裂纹识别系统 - Jetson AGX Orin 依赖列表
+# 基于 JetPack 5.x / CUDA 11.4 / PyTorch 2.0
+
+# Django及相关
+Django==3.2.25
+djangorestframework==3.15.1
+django-cors-headers==3.10.1
+
+# Flask及相关
+Flask==2.0.3
+Werkzeug==2.0.3
+Jinja2==3.0.3
+
+# 数据库
+PyMySQL==1.0.2
+
+# 图像处理
+Pillow==9.5.0
+imageio==2.28.1
+scikit-image==0.20.0
+tifffile==2023.7.10
+PyWavelets==1.4.1
+
+# 数值计算
+numpy==1.24.3
+scipy==1.10.1
+pandas==2.0.3
+scikit-learn==1.2.2
+networkx==3.1
+
+# 可视化
+matplotlib==3.7.1
+open3d==0.17.0
+
+# 其他工具
+click==8.1.3
+rich==13.3.5
+commonmark==0.9.1
+Pygments==2.15.1
+python-dateutil==2.8.2
+pytz==2023.3
+six==1.16.0
+typing_extensions==4.6.3
+importlib-metadata==6.8.0
+importlib-resources==6.0.1
+zipp==3.16.2
+backports.zoneinfo==0.2.1
+MarkupSafe==2.1.2
+itsdangerous==2.1.2
+asgiref==3.7.2
+sqlparse==0.4.4
+decorator==5.1.1
+partd==1.4.0
+locket==1.0.0
+toolz==0.12.0
+cycler==0.11.0
+kiwisolver==1.4.4
+pyparsing==3.1.1
